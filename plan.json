@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "current_feature": "manifest-alt-text",
+  "features": [
+    {
+      "id": "manifest-alt-text",
+      "title": "Per-asset alt text and decorative flag in manifest",
+      "status": "done",
+      "acceptance": [
+        "Manifest JSON includes optional alt_text field per asset",
+        "Manifest JSON includes optional decorative boolean per asset",
+        "Validator warns when asset has neither alt_text nor decorative=true",
+        "Validator warns when alt_text looks like a filename",
+        "Validator warns when both alt_text and decorative are set",
+        "Old manifests remain valid (no schema break)"
+      ],
+      "implementation": [
+        "skills/manifest/manifest_generator.py - generate manifest with alt_text/decorative fields",
+        "skills/manifest/manifest_validator.py - validate manifest fields"
+      ],
+      "tests": [
+        "tests/test_manifest_validator.py"
+      ]
+    }
+  ]
+}
